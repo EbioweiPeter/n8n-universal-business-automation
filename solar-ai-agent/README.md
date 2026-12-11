@@ -1,0 +1,130 @@
+# Solar Business AI Agent
+
+An n8n AI-agent workflow prototype for assessing solar customer enquiries, structuring information and routing requests through human approval before any customer-record action.
+
+**Project status:** Tested portfolio prototype; not deployed for live customer operations  
+**Platform:** n8n 2.45.7  
+**AI integration:** OpenAI Chat Model
+
+## The business problem
+
+Solar installers receive enquiries with different system requirements, budgets, locations and levels of technical detail. Teams need to understand each request, identify missing information, check existing customer records and decide which enquiries need attention.
+
+This project demonstrates how an AI agent can assist with that assessment while leaving consequential approval decisions to a human reviewer.
+
+## What the agent does
+
+The AI Agent connects to:
+
+- OpenAI Chat Model for language understanding and response generation.
+- Simple Memory for conversational context.
+- Calculator for supported calculations.
+- Google Sheets for read-only customer record lookup.
+- Structured Output Parser for predictable output.
+
+The surrounding n8n workflow applies conditional routing and approval controls.
+
+## Workflow
+
+1. Receive a customer enquiry through the n8n chat trigger.
+2. Assess the request using the AI Agent and connected tools.
+3. Return structured information.
+4. Evaluate the result through conditional routing.
+5. Prepare an approval request with a pending status.
+6. Pause through an authenticated POST webhook for a human decision.
+7. Validate the submitted decision.
+8. Route only an exact `approved` decision to the approved branch.
+9. Send rejected, invalid or missing decisions to the hold/manual-review branch.
+
+## Approval testing
+
+| Decision submitted | Expected result | Tested outcome |
+|---|---|---|
+| `approved` | Approved branch | Approved status recorded |
+| `rejected` | Hold branch | On Hold; manual review required |
+| `maybe` | Hold branch | On Hold; manual review required |
+| Missing decision | Hold branch | On Hold; manual review required |
+
+The approved branch records the approval decision and timestamp. The hold branch records the received decision and flags the request for manual review.
+
+## Error handling
+
+A separate workflow, `Day 14 – Solar AI Agent Error Handler`, uses an Error Trigger followed by an error-formatting step.
+
+It extracts the error message, last executed node, execution ID and timestamp.
+
+The formatter passed a sample-event test. The separate error-handler workflow was published and selected in the main workflow's error-workflow setting.
+
+A real failed execution has not yet been used to verify end-to-end automatic error handling.
+
+## Safety and deployment status
+
+The main Day 13 workflow remains inactive.
+
+- Google Sheets lookup is read-only.
+- Customer-record creation remains disconnected.
+- Notification actions remain disconnected.
+- Human approval is required before the approved branch proceeds.
+- The sanitised workflow export requires credentials and resource configuration after import.
+
+This is a tested portfolio prototype, not a live production deployment.
+
+Before production use, it needs HTTPS, reviewer access controls, secure credential management, audit logging, appropriate rate and replay protection, and end-to-end integration testing.
+
+## Technology
+
+| Component | Purpose |
+|---|---|
+| n8n | Workflow orchestration |
+| OpenAI Chat Model | AI model |
+| AI Agent | Tool-using enquiry assessment |
+| Simple Memory | Conversational context |
+| Calculator | Supported calculations |
+| Google Sheets | Read-only customer lookup |
+| Structured Output Parser | Consistent output |
+| Webhook + Basic Auth | Human decision submission |
+| Error Trigger | Separate error handling |
+| JSON | Workflow export |
+
+## Reproducing the prototype
+
+1. Install a compatible n8n version. Development used n8n 2.45.7.
+2. Import the sanitised workflow JSON from the `workflow/` folder when available.
+3. Reconnect your own OpenAI and Google Sheets credentials.
+4. Configure your own spreadsheet and verify the lookup remains read-only.
+5. Configure a new Basic Auth credential for the approval webhook.
+6. Import and configure the separate error-handler workflow if required.
+7. Test with synthetic customer records.
+8. Keep the main workflow inactive and write/notification actions disconnected until reviewed and authorised.
+
+Never publish webhook resume URLs, passwords, Authorization headers, API keys or real customer information.
+
+## Test evidence and limitations
+
+Tested:
+
+- Approved, rejected, invalid and missing approval decisions.
+- Approved branch status and timestamp.
+- Hold branch and manual-review flag.
+- Error-report formatting using a sample event.
+
+Not yet demonstrated:
+
+- Live customer enquiries in a deployed solar business.
+- Actual CRM record creation.
+- Live email or WhatsApp delivery.
+- Automatic error handling from a real failed execution.
+- Production security review, load testing or measured business outcomes.
+
+## What this project demonstrates
+
+This is more than a prompt connected to an AI model. It combines a tool-using AI Agent, structured output, external data lookup, conditional routing, authenticated human approval, safe rejection handling and a separate error workflow.
+
+The central design decision is that the AI can assist with assessment, but cannot approve its own consequential business action.
+
+## Author
+
+**Ebiowei Peter**  
+n8n Automation | AI Agent Workflows | CRM and Business Process Automation
+
+[Main GitHub repository](https://github.com/EbioweiPeter/n8n-universal-business-automation)
