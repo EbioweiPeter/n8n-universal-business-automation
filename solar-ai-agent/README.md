@@ -79,6 +79,8 @@ The main Day 13 workflow remains inactive.
   
 **Workflow export:** [Day 13 Solar AI Agent portfolio JSON](Day13_Solar_AI_Agent_PORTFOLIO.json)
 
+**Portfolio presentation:** [Solar Business AI Agent (PDF)](Solar%20Business%20AI%20Agent.pdf)
+
 The export requires your own credentials and Google Sheets resource configuration after import.
 
 This is a tested portfolio prototype, not a live production deployment.
