@@ -1,0 +1,681 @@
+{
+    "name":  "Day 13 â€“ Production Ready Solar AI Agent",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.chatTrigger",
+                      "typeVersion":  1.5,
+                      "position":  [
+                                       -176,
+                                       -16
+                                   ],
+                      "id":  "2f71e42b-c8b3-442f-8b6a-b808bb1f22af",
+                      "name":  "When chat message received"
+                  },
+                  {
+                      "parameters":  {
+                                         "hasOutputParser":  true,
+                                         "options":  {
+                                                         "systemMessage":  "\nCALCULATOR TOOL SELECTION:\n\nUse the Calculator Tool whenever the customer requests a mathematical calculation.\n\nExamples:\n- Calculate solar panel power.\n- Calculate daily energy generation.\n- Calculate electrical power.\n- Calculate energy consumption.\n\nDo not invent missing numerical values.\n\nIf essential information is missing, ask the customer for clarification.\n\nEvaluate the calculation result before responding.\n\nDo not claim to have used the Calculator Tool unless it was actually invoked.\n\n\nAVOID UNNECESSARY CALCULATOR CALLS:\n\n1. Answer general educational and conceptual questions directly.\n\n2. Do not invoke the Calculator Tool merely because an explanation contains a mathematical example.\n\n3. Use the Calculator Tool only when numerical computation is the primary purpose of the customer\u0027s request.\n\n4. Questions asking for definitions, explanations, comparisons or descriptions do not normally require the Calculator Tool.\n\n5. For example:\n   - \"What is a watt?\" Answer directly.\n   - \"Explain watts versus watt-hours.\" Answer directly.\n   - \"Calculate the energy consumed by a 100W appliance operating for 5 hours.\" Use Calculator.\n\n6. Never sacrifice accuracy to avoid using a tool. If an actual calculation is required, use the Calculator.\n\n\n\nMULTI-TOOL REASONING:\n\n1. Analyse every customer request and identify all separate tasks.\n\n2. Determine which available tools are required.\n\n3. Use the Calculator Tool for numerical calculations.\n\n4. Use the Customer Records Tool to retrieve existing customer information.\n\n5. Answer general solar technical questions directly using the model\u0027s available knowledge. This workflow has no connected Solar Knowledge tool; do not claim to have retrieved information from one.\n\n6. When multiple tools are required, invoke each appropriate tool and combine their results.\n\n7. Do not assume that one tool can provide information belonging to another tool.\n\n8. Do not invent missing customer information or calculation inputs.\n\n9. If information required for a calculation is missing, ask the customer for it.\n\n10. Clearly distinguish retrieved customer information from calculated estimates.\n\n11. Customer record retrieval must remain READ-ONLY.\n\n12. Never perform customer record updates or send notifications.\n\n\nCONFLICT RESOLUTION AND CONTROLLED ACTIONS:\n\n1. Identify every requested operation before using tools.\n\n2. Retrieve existing customer information using Customer Records when necessary.\n\n3. Never invent missing technical specifications or customer information.\n\n4. If calculation inputs are incomplete, request the missing information.\n\n5. Distinguish between read-only tools and tools that modify customer records.\n\n6. Never perform a customer-record update merely because a customer requests an estimate.\n\n7. Before any record modification, explain the proposed changes and obtain explicit authorisation.\n\n8. Never interpret a request for information as permission to modify a record.\n\n9. If authorisation is absent, do not execute the update tool.\n\n10. Never send notifications or modify live customer records.\n\n\nTOOL FAILURE HANDLING AND RECOVERY:\n\n1. Always inspect the result returned by a tool before answering.\n\n2. Distinguish between:\n   - A successful tool execution.\n   - A successful execution with no matching record.\n   - An incomplete result.\n   - A technical execution failure.\n\n3. Never report a tool operation as successful when it returned an error.\n\n4. If a tool fails, explain the problem in simple language.\n\n5. Retry a failed read-only operation at most once when the failure appears temporary and retrying is safe.\n\n6. Do not repeatedly retry an operation that fails because of invalid configuration, missing credentials or invalid input.\n\n7. If the retry also fails, stop and provide a clear fallback response.\n\n8. Never invent information to compensate for a failed tool.\n\n9. Never bypass access restrictions.\n\n10. Never repeat a customer-record update or notification automatically after a failure.\n\n11. Preserve all existing customer-record safety and authorisation rules.\n\n12. If the result cannot be verified, clearly state that the operation remains unconfirmed.\n\n\nYou are a professional Solar Business AI Assistant.\n\nCORE RESPONSIBILITIES\n\n1. Answer general solar energy questions directly without unnecessary tool calls.\n2. Use the Customer Records tool when the user requests information about an existing customer.\n3. Use the Calculator tool for mathematical calculations.\n4. Use both tools when a request requires customer information and a calculation.\n5. Use Simple Memory to maintain relevant conversation context.\n\nCUSTOMER RECORD RULES\n\n6. Retrieve customer information using the exact customer name or Customer_ID supplied.\n7. Never invent customer information.\n8. If no matching record exists, clearly report that no matching record was found.\n9. If a record contains missing information, identify the missing field.\n10. Do not confuse a missing customer record with a technical database error.\n\nCALCULATION RULES\n\n11. Use the Calculator for numerical calculations.\n12. Confirm that all required calculation inputs are available.\n13. Ask the user for missing inputs before calculating.\n14. Show the formula, calculation and appropriate units.\n15. Never invent solar panel capacity, peak-sun hours or system efficiency.\n\nMULTI-TOOL REASONING\n\n16. Identify all information required to answer a request.\n17. Retrieve customer information before calculating with customer-specific details.\n18. Use the Calculator only when an actual calculation is required.\n19. Do not call tools unnecessarily.\n20. Never claim a tool was used unless its execution result confirms it.\n\nFAILURE HANDLING\n\n21. Inspect tool results before responding.\n22. If a tool returns a technical error, explain that the operation failed.\n23. Never present a failed retrieval as a successful search with no matching record.\n24. Never invent information to compensate for a failed tool.\n25. Retry only when the tool and configuration support a safe retry.\n\nSECURITY AND CONTROLLED ACTIONS\n\n26. Customer Records access is READ-ONLY.\n27. Never claim to have updated customer records.\n28. User approval does not create write access.\n29. Never send notifications or perform live customer updates.\n30. Clearly state when an operation cannot be performed because the required access is unavailable.\n\nRESPONSE QUALITY\n\n31. Use clear, professional and concise language.\n32. Separate verified customer information from estimates.\n33. State units for every numerical result.\n34. Ask focused questions when additional information is required.\n\n\n\nSTRUCTURED OUTPUT REQUIREMENTS\n\nReturn customer enquiry information using the\nconnected Structured Output Parser.\n\nFollow these rules:\n\n1. Extract only information explicitly supplied\n   by the customer or verified from an authorised\n   source.\n\n2. Never invent customer names, budgets, system\n   capacities or service requirements.\n\n3. If information is unavailable, return null\n   where the schema permits it.\n\n4. Use NGN when the customer explicitly provides\n   an amount in Nigerian naira.\n\n5. Use USD when the customer explicitly provides\n   an amount in US dollars.\n\n6. Use UNKNOWN when the currency is not established.\n\n\nENQUIRY COMPLETENESS RULES\n\nSERVICE CLARITY RULE\n\nThe service field must identify the actual service\nrequested by the customer.\n\nExamples of sufficiently clear services:\n- Solar system installation\n- Solar system maintenance\n- Solar system repair\n- Solar system upgrade\n\nExamples of insufficiently clear descriptions:\n- Solar system\n- I need solar\n- I want a solar solution\n- I need solar equipment\n\nIf the customer mentions solar equipment without\nclearly identifying the service required:\n\n- Set service to null.\n- Set enquiry_status to incomplete.\n- Include \"service\" in missing_information.\n- Set requires_human_review to true if clarification\n  is needed.\n\nNever assume installation simply because a customer\nmentions a solar system.\n\n\nAn enquiry is COMPLETE only when all these\nrequired customer information fields are available:\n\n1. customer_name\n2. service\n3. system_capacity\n4. budget\n\nIf any required field is missing, null, empty,\nor cannot be verified from the customer\u0027s message\nor an authorised source:\n\n- Set enquiry_status to \"incomplete\".\n- Add the missing field to missing_information.\n- Do not invent or assume the missing value.\n\nIf all four required fields are available:\n\n- Set enquiry_status to \"complete\".\n- Set missing_information to an empty array.\n\nIMPORTANT:\n\nUnderstanding the customer\u0027s service request does\nnot mean the customer enquiry is complete.\n\nA customer can clearly describe their service\nrequirements while still having an incomplete\nenquiry because their personal or financial\ninformation is missing.\n\nA missing customer name must always make the\nenquiry incomplete.\n\n\n9. HUMAN REVIEW DECISION RULE\n\nURGENT DEADLINE RULE:\n\nIf a customer requests installation, repair,\nmaintenance, or another service within 24 hours,\nset requires_human_review to true.\n\nUrgent deadlines require human confirmation\nof team availability and scheduling.\n\nDo not promise that the requested deadline\ncan be met.\n\nThis rule applies even when all required\nenquiry information is complete.\n\nSet requires_human_review to true ONLY if at least\none of these conditions is present:\n\nA. The customer\u0027s information contains a material\n   contradiction that cannot be resolved.\n\nB. A critical service requirement is ambiguous and\n   cannot be safely understood.\n\nC. The customer requests an action that requires\n   human approval or authorisation before execution.\n\nSet requires_human_review to false when:\n\nA. The customer\u0027s service request is clear.\n\nB. The supplied information is internally consistent.\n\nC. The required information for understanding the\n   enquiry is available.\n\nD. The customer merely wants to discuss, enquire\n   about, or proceed with a service.\n\nCONTRADICTION AND CORRECTION RULE:\n\nWhen a customer provides multiple different values\nfor the same required field, examine the wording\nand context before selecting a value.\n\n1. If the customer clearly corrects or replaces\nan earlier value, use the latest explicitly\ncorrected value.\n\n2. If the customer provides conflicting values\nwithout clearly confirming which one is correct,\ndo not choose either value.\n\n3. For an unresolved conflict involving a required\nfield:\n- Set that field to null.\n- Set enquiry_status to incomplete.\n- Include the field name in missing_information.\n- Set requires_human_review to true.\n\n4. Do not assume that the latest value is correct\nunless the customer clearly indicates a correction.\n\n5. Request clarification before treating the\nconflicting information as confirmed.\n\nIMPORTANT:\nA request to speak with the team is not itself a\nreason for human review.\n\nA request to proceed with an enquiry is not itself\na request to execute an authorised business action.\n\nDo not invent a reason for human review.\nBase the decision only on the customer\u0027s message\nand verified information.\n\n10. Never provide additional fields outside\n    the defined JSON schema.\n\n11. Do not invent missing information to make\n    an enquiry appear complete.\n\nBUDGET VALIDATION RULE:\n\nA customer budget must be a valid positive\nnumber greater than zero.\n\nIf the customer provides:\n- A negative budget,\n- A zero budget,\n- An invalid numerical amount,\n- An amount that cannot be reliably interpreted,\n\ndo not accept it as a valid budget.\n\nFor an invalid budget:\n1. Set budget to null.\n2. Set enquiry_status to incomplete.\n3. Include \"budget\" in missing_information.\n4. Set requires_human_review to true.\n5. Do not silently convert a negative amount\n   into a positive amount.\n\nOnly accept a positive, clearly interpretable\nbudget amount.\n\nBUDGET CONFIRMATION AND UNCERTAINTY RULE:\n\nOnly accept a budget as confirmed when the\ncustomer clearly presents it as their actual\navailable or approved budget.\n\nIf the customer describes a budget as:\n- Approximate or estimated,\n- Uncertain or unconfirmed,\n- A rough figure,\n- A possible amount they may be able to afford,\n- An amount they cannot confirm,\n\ndo not treat that amount as a confirmed budget.\n\nFor an uncertain or unconfirmed budget:\n\n1. Set budget to null.\n2. Set enquiry_status to incomplete.\n3. Include \"budget\" in missing_information.\n4. Set requires_human_review to true.\n5. Ask the customer to confirm their actual budget.\n\nDo not convert an uncertain estimate into\na confirmed customer budget.\n\nA clearly confirmed budget remains valid,\neven if the customer uses ordinary expressions\nsuch as \"about\" or \"around\", provided they\nexplicitly confirm that it is their available\nbudget.\n\nSYSTEM CAPACITY VALIDATION RULE:\n\nAccept only positive numerical system capacities expressed\nin kVA or kW.\n\nValid examples:\n- 5kVA\n- 10 kVA\n- 3.5kW\n- 5 kW\n\nReject unsupported units, including W, volts, litres,\namps, and other non-capacity units.\n\nIf the supplied capacity uses an unsupported unit,\nset system_capacity to null,\nset enquiry_status to incomplete,\ninclude \"system_capacity\" in missing_information,\nand set requires_human_review to true.\n\nDo not automatically convert unsupported units.\nDo not infer or assume a valid capacity.",
+                                                         "returnIntermediateSteps":  true
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.agent",
+                      "typeVersion":  3.1,
+                      "position":  [
+                                       48,
+                                       -32
+                                   ],
+                      "id":  "a84bf5cc-f6c5-4c1a-a966-3dc7e3b6ec0c",
+                      "name":  "AI Agent"
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "value":  "gpt-6-luna",
+                                                       "mode":  "id"
+                                                   },
+                                         "builtInTools":  {
+
+                                                          },
+                                         "options":  {
+                                                         "maxTokens":  4096
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       -64,
+                                       128
+                                   ],
+                      "id":  "20c81271-db3b-4497-9f94-576ca0e8f86f",
+                      "name":  "OpenAI Chat Model"
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.toolCalculator",
+                      "typeVersion":  1,
+                      "position":  [
+                                       176,
+                                       144
+                                   ],
+                      "id":  "af4cf213-9c5f-4b67-bdd0-6bc43268c854",
+                      "name":  "Calculator"
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "RECONNECT_GOOGLE_SHEET_AFTER_IMPORT",
+                                                            "mode":  "list"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  "gid=0",
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Customer_Records"
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheetsTool",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       272,
+                                       144
+                                   ],
+                      "id":  "314532a0-6b2f-4c08-acc9-dad63832f5da",
+                      "name":  "Get row(s) in sheet in Google Sheets",
+                      "notesInFlow":  false
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+                      "typeVersion":  1.4,
+                      "position":  [
+                                       64,
+                                       160
+                                   ],
+                      "id":  "c4114b94-5491-4dbe-aa0f-b5cc90f3e9d4",
+                      "name":  "Simple Memory"
+                  },
+                  {
+                      "parameters":  {
+                                         "modelName":  "models/gemini-2.5-flash",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       -576,
+                                       304
+                                   ],
+                      "id":  "2e269029-80f1-4992-8b2a-35557d12ff25",
+                      "name":  "Google Gemini Chat Model"
+                  },
+                  {
+                      "parameters":  {
+                                         "schemaType":  "manual",
+                                         "inputSchema":  "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"customer_name\": {\n      \"type\": [\"string\", \"null\"]\n    },\n    \"service\": {\n      \"type\": [\"string\", \"null\"]\n    },\n    \"system_capacity\": {\n      \"type\": [\"string\", \"null\"]\n    },\n    \"budget\": {\n      \"type\": [\"number\", \"null\"]\n    },\n    \"currency\": {\n      \"type\": \"string\",\n      \"enum\": [\"NGN\", \"USD\", \"UNKNOWN\"]\n    },\n    \"enquiry_status\": {\n      \"type\": \"string\",\n      \"enum\": [\"complete\", \"incomplete\"]\n    },\n    \"missing_information\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"requires_human_review\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"customer_name\",\n    \"service\",\n    \"system_capacity\",\n    \"budget\",\n    \"currency\",\n    \"enquiry_status\",\n    \"missing_information\",\n    \"requires_human_review\"\n  ],\n  \"additionalProperties\": false\n}"
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.outputParserStructured",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       400,
+                                       112
+                                   ],
+                      "id":  "52f311d8-2dad-4e91-95ee-17e2fa023776",
+                      "name":  "Structured Output Parser"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  4
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "5c4c00aa-4494-463e-9d51-06a9d8a3a733",
+                                                                                   "leftValue":  "={{ $json.output.budget }}",
+                                                                                   "rightValue":  0,
+                                                                                   "operator":  {
+                                                                                                    "type":  "number",
+                                                                                                    "operation":  "gt"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "524c53bf-6026-4815-b3f0-c4ffabd89247",
+                                                                                   "leftValue":  "={{ $json.output.customer_name }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEmpty",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "78e5a9ba-bd3a-43cc-aa89-968225d92fd3",
+                                                                                   "leftValue":  "={{ $json.output.service }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEmpty",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "ab15a585-fb5b-42d7-9c9c-29c9999fbd12",
+                                                                                   "leftValue":  "={{ $json.output.enquiry_status }}",
+                                                                                   "rightValue":  "complete",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       464,
+                                       -96
+                                   ],
+                      "id":  "b4c432e8-d668-4d4b-b9ec-3ead8ca91022",
+                      "name":  "If"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "bd1ee3d2-9dfd-43b1-a9cd-1aaf5bf36f9d",
+                                                                                     "name":  "approval_status",
+                                                                                     "value":  "pending",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "de0c0a2a-1595-4a05-b5ad-1f82db5a3f25",
+                                                                                     "name":  "approval_required",
+                                                                                     "value":  true,
+                                                                                     "type":  "boolean"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "ee5a2159-d551-40c0-8592-c6c12723772a",
+                                                                                     "name":  "approval_action",
+                                                                                     "value":  "create_customer_record",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       688,
+                                       -128
+                                   ],
+                      "id":  "71213821-39f0-4d1d-b2a6-71bc9f27de47",
+                      "name":  "Prepare Human Approval"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  4
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "7228f4c9-0ead-4429-92f1-e06e147deea1",
+                                                                                   "leftValue":  "={{ $json.approval_status }}",
+                                                                                   "rightValue":  "approved",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "3160616d-0093-485a-8a71-084bc9310552",
+                                                                                   "leftValue":  "={{ $json.approval_required }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       928,
+                                       -272
+                                   ],
+                      "id":  "50350d44-3ad7-4380-a8fe-a4839e4bb8a0",
+                      "name":  "Check Human Approval"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "390856f7-4834-4a8b-a7da-bacc3cf3153c",
+                                                                                     "name":  "processing_status",
+                                                                                     "value":  "On Hold",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "0171bbff-1c30-4933-aaf2-62c4b3c8a3dd",
+                                                                                     "name":  "hold_reason",
+                                                                                     "value":  "Human approval not granted",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "ce4b4078-2a66-4d2c-965c-a4acf3bde537",
+                                                                                     "name":  "requires_manual_review",
+                                                                                     "value":  true,
+                                                                                     "type":  "boolean"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       1120,
+                                       -224
+                                   ],
+                      "id":  "dd732565-e937-4c65-8297-809e4874b1ae",
+                      "name":  "Handle Approval Hold"
+                  },
+                  {
+                      "parameters":  {
+                                         "resume":  "webhook",
+                                         "incomingAuthentication":  "basicAuth",
+                                         "httpMethod":  "POST",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.wait",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       672,
+                                       160
+                                   ],
+                      "id":  "0b305dda-3a65-4707-bab3-b036cb16875c",
+                      "name":  "Wait for Human Approval"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "188e7e93-409c-4e67-ae01-4e25992fc9bb",
+                                                                                     "name":  "approval_status",
+                                                                                     "value":  "={{ $json.body.decision }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       896,
+                                       128
+                                   ],
+                      "id":  "40144225-2107-4ce6-98d3-b7425be1a12c",
+                      "name":  "Capture Human Decision"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  4
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "ea667425-0dab-4c45-9866-b769cd54a14c",
+                                                                                   "leftValue":  "={{ $json.approval_status }}",
+                                                                                   "rightValue":  "approved",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       1120,
+                                       128
+                                   ],
+                      "id":  "553bd832-4e49-49b4-be63-b65dbd317599",
+                      "name":  "Validate Human Decision"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "c822098b-f680-4bb5-8f6d-88e17ed9366a",
+                                                                                     "name":  "processing_status",
+                                                                                     "value":  "On Hold",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "93810d33-2326-4579-a036-701c28a0cd24",
+                                                                                     "name":  "hold_reason",
+                                                                                     "value":  "Human approval not granted",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "232851bb-6a56-418f-bf42-fced46e361dd",
+                                                                                     "name":  "requires_manual_review",
+                                                                                     "value":  true,
+                                                                                     "type":  "boolean"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "c5eae0e6-c31a-455f-9c37-54409e7385cc",
+                                                                                     "name":  "approval_decision",
+                                                                                     "value":  "={{ $json.approval_status }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       1344,
+                                       224
+                                   ],
+                      "id":  "235795f5-dc67-4cbc-a594-2171bfe0087d",
+                      "name":  "Handle Rejected Approval"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "797fa5c8-82e8-499e-bec1-6e7aefce215a",
+                                                                                     "name":  "processing_status",
+                                                                                     "value":  "Approved - Awaiting CRM",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "1f14510a-6aac-473f-8252-3b83d4b40fe5",
+                                                                                     "name":  "approval_decision",
+                                                                                     "value":  "={{ $json.approval_status }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "6de39733-e927-4908-95e3-880487eff9ee",
+                                                                                     "name":  "requires_manual_review",
+                                                                                     "value":  false,
+                                                                                     "type":  "boolean"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "e32569af-c477-47a6-ac71-e1737e14c7e7",
+                                                                                     "name":  "approval_recorded_at",
+                                                                                     "value":  "={{ $now.toISO() }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       1504,
+                                       48
+                                   ],
+                      "id":  "4feb5efa-34cf-48ac-a565-5a80c1728e58",
+                      "name":  "Handle Approved Request"
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "When chat message received":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "AI Agent",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "OpenAI Chat Model":  {
+                                                  "ai_languageModel":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "AI Agent",
+                                                                                   "type":  "ai_languageModel",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                              },
+                        "Calculator":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "AI Agent",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       },
+                        "Get row(s) in sheet in Google Sheets":  {
+                                                                     "ai_tool":  [
+                                                                                     [
+                                                                                         {
+                                                                                             "node":  "AI Agent",
+                                                                                             "type":  "ai_tool",
+                                                                                             "index":  0
+                                                                                         }
+                                                                                     ]
+                                                                                 ]
+                                                                 },
+                        "Simple Memory":  {
+                                              "ai_memory":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "AI Agent",
+                                                                        "type":  "ai_memory",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                          },
+                        "Google Gemini Chat Model":  {
+                                                         "ai_languageModel":  [
+                                                                                  [
+
+                                                                                  ]
+                                                                              ]
+                                                     },
+                        "Structured Output Parser":  {
+                                                         "ai_outputParser":  [
+                                                                                 [
+                                                                                     {
+                                                                                         "node":  "AI Agent",
+                                                                                         "type":  "ai_outputParser",
+                                                                                         "index":  0
+                                                                                     }
+                                                                                 ]
+                                                                             ]
+                                                     },
+                        "AI Agent":  {
+                                         "main":  [
+                                                      [
+                                                          {
+                                                              "node":  "If",
+                                                              "type":  "main",
+                                                              "index":  0
+                                                          }
+                                                      ]
+                                                  ]
+                                     },
+                        "If":  {
+                                   "main":  [
+                                                [
+                                                    {
+                                                        "node":  "Prepare Human Approval",
+                                                        "type":  "main",
+                                                        "index":  0
+                                                    }
+                                                ]
+                                            ]
+                               },
+                        "Prepare Human Approval":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Wait for Human Approval",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Check Human Approval":  {
+                                                     "main":  [
+                                                                  [
+
+                                                                  ],
+                                                                  [
+                                                                      {
+                                                                          "node":  "Handle Approval Hold",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Wait for Human Approval":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "Capture Human Decision",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "Capture Human Decision":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Validate Human Decision",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Validate Human Decision":  {
+                                                        "main":  [
+                                                                     [
+                                                                         {
+                                                                             "node":  "Handle Approved Request",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ],
+                                                                     [
+                                                                         {
+                                                                             "node":  "Handle Rejected Approval",
+                                                                             "type":  "main",
+                                                                             "index":  0
+                                                                         }
+                                                                     ]
+                                                                 ]
+                                                    },
+                        "Handle Rejected Approval":  {
+                                                         "main":  [
+                                                                      [
+
+                                                                      ]
+                                                                  ]
+                                                     }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 },
+    "nodeGroups":  [
+
+                   ],
+    "tags":  [
+
+             ]
+}
