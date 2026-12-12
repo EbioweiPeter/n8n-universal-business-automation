@@ -77,7 +77,13 @@ The separate error workflow contains:
 
 The formatter extracts the error message, failed node, execution ID and timestamp.
 
-The formatter passed a sample-event test. Automatic handling of a real main-workflow failure has not yet been verified.
+**Real controlled error-handling test: PASS.**
+
+A separate workflow named `TEST – Solar Error Handler` deliberately generated a Code node error. The Day 14 error workflow received the actual error event and successfully formatted its details.
+
+This confirms error delivery from the separate test workflow. Automatic handling of a real failure inside the main Day 13 workflow remains unverified.
+
+
 
 ## 7. Security and Operational Boundaries
 
@@ -92,6 +98,10 @@ Never publish passwords, API keys, webhook secrets or private customer data.
 
 ## 8. Current Status
 
-This is a tested portfolio prototype. Approval decision branches and sample error formatting have been tested. Live CRM writes, notifications and automatic error delivery remain outstanding.
+This is a tested portfolio prototype. Approval decision branches, approval timestamps, real controlled error delivery from the separate test workflow and error report formatting have been tested.
 
-The architecture documents the implemented workflow and its current limitations; it does not represent a live customer deployment.
+Live CRM writes and notifications have not been tested. Automatic error delivery from a failure inside the main Day 13 workflow remains unverified.
+
+The main workflow remains inactive. This architecture documents the implemented workflow and its current limitations; it does not represent a live customer deployment.
+
+
