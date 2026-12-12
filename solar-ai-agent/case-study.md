@@ -39,18 +39,25 @@ The approved branch records the decision, timestamp and processing status. The h
 
 CRM record creation is not connected. Approval therefore does not automatically create a customer record.
 
+
 ## Error Handling
 
-A separate n8n error workflow contains an Error Trigger and an error-report formatting step.
+A separate n8n workflow, `Day 14 – Solar AI Agent Error Handler`, contains an Error Trigger and a Format Error Report node.
 
 The formatter extracts:
 
 - Error message.
 - Failed node.
 - Execution ID.
-- Timestamp.
+- Error timestamp.
 
-Sample error-event formatting passed a test. Automatic handling of a real failure from the main workflow remains unverified.
+**Real controlled error-handling test: PASS.**
+
+I created a separate test workflow named `TEST – Solar Error Handler` and deliberately triggered a Code node error. Day 14 received the actual error event and successfully extracted and formatted its details.
+
+This confirms error delivery and formatting from the separate test workflow. Automatic error delivery from a failure inside the main Day 13 Solar AI Agent workflow remains unverified.
+
+
 
 ## Testing
 
