@@ -76,7 +76,7 @@ The main Day 13 workflow remains inactive.
 - Customer-record creation remains disconnected.
 - Notification actions remain disconnected.
 - Human approval is required before the approved branch proceeds.
-- The sanitised workflow export requires credentials and resource configuration after import.
+| [Day13_Solar_AI_Agent_PORTFOLIO.json](Day13_Solar_AI_Agent_PORTFOLIO.json) | JSON | Corrected portfolio workflow export. Requires credentials and Google Sheets resource configuration after import. |
 
 This is a tested portfolio prototype, not a live production deployment.
 
