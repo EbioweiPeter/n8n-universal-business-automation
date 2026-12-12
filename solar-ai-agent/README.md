@@ -62,7 +62,7 @@ The formatter extracts:
 
 A separate workflow named `TEST – Solar Error Handler` was configured to use Day 14 as its error workflow.
 
-A controlled failure was generated using a Code node. Day 14 received the actual production webhook error event and successfully formatted its details.
+A controlled failure was generated using a Code node. Day 14 received the actual webhook error event from the separate test workflow and successfully formatted its details.
 
 The test confirmed the source workflow, failed node, actual error message, execution ID and timestamp.
 
