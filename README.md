@@ -16,6 +16,7 @@ Developed by **Ebiowei Peter** as an independent portfolio project demonstrating
 - [Testing and Validation Report](tests/test-report.md)
 - [Workflow Screenshots](#workflow-screenshots)
 - [Download Sanitized Workflow](workflow/universal-business-crm-sanitized.json)
+- - [Solar AI Agent Portfolio Project](solar-ai-agent/README.md)
 
 ## Project at a Glance
 
