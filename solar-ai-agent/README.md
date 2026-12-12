@@ -40,7 +40,7 @@ The surrounding n8n workflow applies conditional routing and approval controls.
 
 | Decision submitted | Expected result | Tested outcome |
 |---|---|---|
-| `approved` | Approved branch | Approved status recorded |
+| `approved` | Approved branch | Approved status and timestamp recorded |
 | `rejected` | Hold branch | On Hold; manual review required |
 | `maybe` | Hold branch | On Hold; manual review required |
 | Missing decision | Hold branch | On Hold; manual review required |
@@ -49,13 +49,24 @@ The approved branch records the approval decision and timestamp. The hold branch
 
 ## Error handling
 
-A separate workflow, `Day 14 – Solar AI Agent Error Handler`, uses an Error Trigger followed by an error-formatting step.
+A separate workflow, `Day 14 – Solar AI Agent Error Handler`, uses an Error Trigger followed by a Format Error Report node.
 
-It extracts the error message, last executed node, execution ID and timestamp.
+The formatter extracts:
 
-The formatter passed a sample-event test. The separate error-handler workflow was published and selected in the main workflow's error-workflow setting.
+- Error message.
+- Last executed node.
+- Execution ID.
+- Error timestamp.
 
-A real failed execution has not yet been used to verify end-to-end automatic error handling.
+**Real error-handling test: PASSED.**
+
+A separate workflow named `TEST – Solar Error Handler` was configured to use Day 14 as its error workflow.
+
+A controlled failure was generated using a Code node. Day 14 received the actual production webhook error event and successfully formatted its details.
+
+The test confirmed the source workflow, failed node, actual error message, execution ID and timestamp.
+
+This verifies real error delivery from the separate test workflow. Error delivery from a failure inside the main Day 13 workflow has not yet been independently tested.
 
 ## Safety and deployment status
 
@@ -89,11 +100,11 @@ Before production use, it needs HTTPS, reviewer access controls, secure credenti
 ## Reproducing the prototype
 
 1. Install a compatible n8n version. Development used n8n 2.45.7.
-2. Import the sanitised workflow JSON from the `workflow/` folder when available.
+2. Import the sanitised workflow JSON.
 3. Reconnect your own OpenAI and Google Sheets credentials.
 4. Configure your own spreadsheet and verify the lookup remains read-only.
 5. Configure a new Basic Auth credential for the approval webhook.
-6. Import and configure the separate error-handler workflow if required.
+6. Import and configure the separate error-handler workflow.
 7. Test with synthetic customer records.
 8. Keep the main workflow inactive and write/notification actions disconnected until reviewed and authorised.
 
@@ -101,24 +112,30 @@ Never publish webhook resume URLs, passwords, Authorization headers, API keys or
 
 ## Test evidence and limitations
 
-Tested:
+**Verified:**
 
 - Approved, rejected, invalid and missing approval decisions.
 - Approved branch status and timestamp.
 - Hold branch and manual-review flag.
-- Error-report formatting using a sample event.
+- Real controlled error delivery to Day 14.
+- Error message, failed node, execution ID and timestamp extraction.
 
-Not yet demonstrated:
+**Not yet demonstrated:**
 
 - Live customer enquiries in a deployed solar business.
 - Actual CRM record creation.
 - Live email or WhatsApp delivery.
-- Automatic error handling from a real failed execution.
+- Automatic error handling from a real failure inside the main Day 13 workflow.
 - Production security review, load testing or measured business outcomes.
+
+Screenshots:
+
+- `screenshots/day13-approved-execution.png`
+- `screenshots/day14-real-error-handler-test.png`
 
 ## What this project demonstrates
 
-This is more than a prompt connected to an AI model. It combines a tool-using AI Agent, structured output, external data lookup, conditional routing, authenticated human approval, safe rejection handling and a separate error workflow.
+This project combines a tool-using AI Agent, structured output, external data lookup, conditional routing, authenticated human approval, safe rejection handling and a separate error workflow.
 
 The central design decision is that the AI can assist with assessment, but cannot approve its own consequential business action.
 
