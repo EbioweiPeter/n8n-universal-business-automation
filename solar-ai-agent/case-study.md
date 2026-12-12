@@ -58,10 +58,9 @@ I created a separate test workflow named `TEST – Solar Error Handler` and deli
 This confirms error delivery and formatting from the separate test workflow. Automatic error delivery from a failure inside the main Day 13 Solar AI Agent workflow remains unverified.
 
 
-
 ## Testing
 
-The following approval scenarios passed:
+The following scenarios passed:
 
 | Scenario | Result |
 |---|---|
@@ -70,9 +69,11 @@ The following approval scenarios passed:
 | Invalid decision | PASS |
 | Missing decision | PASS |
 | Approval timestamp | PASS |
-| Sample error formatting | PASS |
+| Real controlled error delivery to Day 14 | PASS |
+| Error message, failed node, execution ID and timestamp extraction | PASS |
 
-Real CRM writes, notification delivery and automatic error handling have not been verified.
+Real CRM writes and notification delivery have not been tested. Automatic error delivery from a failure inside the main Day 13 workflow also remains unverified.
+
 
 ## Safety and Limitations
 
