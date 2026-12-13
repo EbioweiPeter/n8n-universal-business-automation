@@ -57,6 +57,8 @@ I created a separate test workflow named `TEST – Solar Error Handler` and deli
 
 This confirms error delivery and formatting from the separate test workflow. Automatic error delivery from a failure inside the main Day 13 Solar AI Agent workflow remains unverified.
 
+The Day 14 error-handler workflow remains inactive. No email or Telegram notifications are connected, and no external write actions are configured. The formatter test confirmed that all four report fields were populated while preserving the original execution data.
+
 
 ## Testing
 
