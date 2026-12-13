@@ -87,6 +87,28 @@ This is a tested portfolio prototype, not a live production deployment.
 
 Before production use, it needs HTTPS, reviewer access controls, secure credential management, audit logging, appropriate rate and replay protection, and end-to-end integration testing.
 
+### Day 14 – Error Handling and Monitoring
+
+The error-handler workflow was tested using a separate controlled test workflow that generated an error event.
+
+The Error Trigger received the test event, and the Format Error Report node successfully extracted and formatted:
+
+- `workflow_error`: Error message
+- `failed_node`: Name of the node that failed
+- `execution_id`: Execution identifier
+- `error_recorded_at`: ISO-formatted timestamp
+
+The test also confirmed that the original execution data was preserved.
+
+**Test result:** Successful. All four error-report fields were populated with the expected values.
+
+**Safety controls:**
+- The error-handler workflow remains inactive.
+- No email or Telegram notifications are connected.
+- No external write actions are configured.
+
+**Limitation:** Error delivery from an actual Day 13 Solar Business AI Agent failure has not yet been verified. The successful test used a separate controlled workflow.
+
 ## Technology
 
 | Component | Purpose |
