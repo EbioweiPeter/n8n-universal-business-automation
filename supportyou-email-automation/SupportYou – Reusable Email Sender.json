@@ -1,0 +1,114 @@
+{
+  "name": "SupportYou – Reusable Email Sender.",
+  "nodes": [
+    {
+      "parameters": {
+        "fromEmail": "info@supportyou.wwxx.uk",
+        "toEmail": "={{$json.recipient}}",
+        "subject": "={{$json.subject}}",
+        "html": "={{$json.message}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        304,
+        0
+      ],
+      "id": "928d04d4-8214-47d1-9a6e-266a19a28a9f",
+      "name": "Send an Email",
+      "webhookId": "05e8e600-435b-4478-a063-5a9374dd5943",
+      "credentials": {
+        "smtp": {
+          "id": "Wjs3RQjiCbc5NqzW",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "814a9b30-08a8-40ab-a27c-9e3d865040d9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "359c1fb9-d649-47da-a3e9-af35b94c8d04",
+              "name": "subject",
+              "value": "SupportYou test email",
+              "type": "string"
+            },
+            {
+              "id": "ff091be7-4d8e-4612-bbb8-89de41bf82ce",
+              "name": "message",
+              "value": "Your SupportYou email workflow is ready.",
+              "type": "string"
+            },
+            {
+              "id": "e6e0b550-7a75-4bd0-b444-ae312bf985f7",
+              "name": "recipient",
+              "value": "info.ebiowei.peter2@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        128,
+        0
+      ],
+      "id": "856b4fbf-d1bc-462e-928c-94e11d351fde",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "d1ad00e1-e6d8-4543-8a51-d73b168733b8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c34d24b4b576bc84ea75557b7c857d0534b8fcc1fb65523b62a6b7d3a99a95cf"
+  },
+  "nodeGroups": [],
+  "id": "cWyHPbfmBECsyK5B",
+  "tags": []
+}
